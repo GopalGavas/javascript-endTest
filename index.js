@@ -17,16 +17,13 @@ const repeatedValues = (array) => {
 console.log(repeatedValues([4, 5, 9, 4, 9, 2]));
 
 // 2. Write a function to rotate a 2D matrix (n x n) by 90 degrees clockwise.
-
 // Example:
 // Input →
-
 // [[1,2,3],
 //  [4,5,6],
 //  [7,8,9]]
 
 // Output →
-
 // [[7,4,1],
 //  [8,5,2],
 //  [9,6,3]]
@@ -57,7 +54,6 @@ console.log(rotateMatrixClockwise(originalMatrix));
 
 // 3. Binary Search Problem
 // Implement binary search to find the index of a given number in a sorted array. If not found, return -1.
-
 // Example:
 // Input → [2, 5, 7, 10, 14, 20], target = 10
 // Output → 3
@@ -108,7 +104,6 @@ const maxSubArrayOfSizeK = (array, k) => {
   return maxSubarraySum;
 };
 
-// Example usage:
 console.log(maxSubArrayOfSizeK([2, 1, 5, 1, 3, 2], 3));
 
 // 5. String Problem

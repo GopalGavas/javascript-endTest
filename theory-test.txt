@@ -85,7 +85,7 @@ const anotherPerson = {
 person.greet.apply(anotherPerson, ["Mumbai", "Designer"]); // Output: Hello, my name is John from Mumbai and I am a Designer.
 
 bind()
-The bind() method creates a new function that, when called, has its this keyword set to the provided value. It does not invoke the function immediately but returns a new function that can be called later. Arguments can also be partially applied during the binding process. 
+The bind() method creates a new function that, when called, has its this keyword set to the provided value. It does not invoke the function immediately but returns a new function that can be called later. Arguments can also be partially applied during the binding process.
 const person = {
   name: "Alice",
   greet: function(city, occupation) {
@@ -98,7 +98,7 @@ const anotherPerson = {
 };
 
 const greetJohn = person.greet.bind(anotherPerson, "Mumbai");
-greetJohn("Artist"); // Output: Hello, my name is John from Paris and I am a Artist.
+greetJohn("Artist"); // Output: Hello, my name is John from Mumbai and I am a Artist.
 
 Q.8 What are Promises and async/await? Show how to handle errors properly in both.
 sol:
