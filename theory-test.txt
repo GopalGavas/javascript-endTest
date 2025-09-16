@@ -1,0 +1,150 @@
+Theory JavaScript Questions :
+
+Q1. Explain the difference between var, let, and const. Provide examples of scope differences.
+sol:
+var: var has a global scope variable declartion , it can he redeclared , reassigned and can be hoisted.
+let: let was introduced in es6 version of javascript it has block scope , it cannot be hoisted it cannot be redeclared but it can be reassigned.
+const: const was also introduced in es6 version of javascript it also has block scope like let and it also cannot be hoisted but with const it cannot be reassigned as well as it cannot be redeclared.
+
+Q2. What is event delegation in JavaScript? Why is it useful?
+sol:
+Event delegation in JavaScript is a technique for handling events efficiently by attaching a single event listener to a parent element instead of attaching individual listeners to each child element. This approach uses the concept of event bubbling, where an event triggered on a child element bubbles up through its ancestors in the DOM tree.
+
+Q3. Explain hoisting with an example for both functions and variables.
+sol:
+Hoisting is a feature in javascript which takes all the variables to the top upon execution
+for eg:
+console.log(a); // output -> undefined.
+var a = 5
+the output of the above lines of code won't give you an a not found error, but it will show has variable is undefined.
+
+Q.4 What are closures? Write a simple function demonstrating closure.
+sol:
+closures in simple terms means function along with its lexical environment. meaning it will have access to variables declared in its parents scope. event after the parent function  is executed but it will still have the reference of the variables of the parent function.
+///
+eg:
+function parent() {
+    var a = 7
+    console.log(a)
+    function children() {
+        parent()
+        b=5
+        console.log(b)
+    }
+
+    return children;
+}
+
+const closure = parent();
+///
+now in the above eg even when the parent function is executed it will be removed from its execution context.
+but the children function will still have access to its variables.
+
+Q.5 How does the this keyword work in different contexts (global, object, class, arrow function)?
+sol: The this keyword acts differently when it comes to different contexts.
+Global: at the global level the this keyword points to the Window object in browser
+Objects and class: it binds its own environment.
+arrow function: in arrow function this keyword does not binds itself with the funciton environment , hence it arrows function this keyword does not function.
+
+Q.6 What is the difference between == and === in JavaScript? Why is one preferred over the other?
+sol:
+==: is non-strict equality operator which checks values are equal after doing a type coersion. it is not really recommended using in your code base since it may cause unforseen errors.
+===: is strict equality operator which checks values without doing type coercion it check the value and also the type of the value.
+for eg:
+a ="7";
+b = 7;
+console.log(a == b) -> true
+console.log(a === b) -> false (because var 'a' is a string)
+
+Q.7 Explain the call(), apply(), and bind() methods with examples.
+sol:
+The call() method invokes a function immediately with a specified this value and arguments provided individually.
+const person = {
+  name: "Alice",
+  greet: function(city, occupation) {
+    console.log(`Hello, my name is ${this.name} from ${city} and I am a ${occupation}.`);
+  }
+};
+
+const anotherPerson = {
+  name: "John"
+};
+person.greet.call(anotherPerson, "Mumbai", "Engineer"); // Output: Hello, my name is John from Mumbai and I am a Engineer.
+
+apply()
+The apply() method is similar to call(), but it accepts arguments as an array instead of individually. It also invokes the function immediately with a specified this value.
+const person = {
+  name: "Alice",
+  greet: function(city, occupation) {
+    console.log(`Hello, my name is ${this.name} from ${city} and I am a ${occupation}.`);
+  }
+};
+const anotherPerson = {
+  name: "John"
+};
+person.greet.apply(anotherPerson, ["Mumbai", "Designer"]); // Output: Hello, my name is John from Mumbai and I am a Designer.
+
+bind()
+The bind() method creates a new function that, when called, has its this keyword set to the provided value. It does not invoke the function immediately but returns a new function that can be called later. Arguments can also be partially applied during the binding process. 
+const person = {
+  name: "Alice",
+  greet: function(city, occupation) {
+    console.log(`Hello, my name is ${this.name} from ${city} and I am a ${occupation}.`);
+  }
+};
+
+const anotherPerson = {
+  name: "John"
+};
+
+const greetJohn = person.greet.bind(anotherPerson, "Mumbai");
+greetJohn("Artist"); // Output: Hello, my name is John from Paris and I am a Artist.
+
+Q.8 What are Promises and async/await? Show how to handle errors properly in both.
+sol:
+Promises means kind of dealing with future values . async await is a syntatic sugar added on top that.
+Promis can I either be true or can be rejected. async await is used to handle the asynchrounous part of the javascipt because javascipt is synchronous language.
+
+Errors in Promises can be catched by using then and catch block:
+Promises().then(() => {
+    // if the promise succeds than the 'then' block executes
+}).catch((error) => {
+    // if there is a error the catch block executes.
+})
+
+errors in async await can be handled using try..catch block.
+const function = async () => {
+    try {
+        await // some asynchrounous code execution
+    } catch (error) {
+        // if any
+        console.log(error)
+    }
+}
+
+Q.9 What is event loop in JavaScript? Explain the difference between microtasks and macrotasks with an example.
+sol: Event Loops is one of the core functionalities of the javascript engine it manages the asynchrounous operatorions. it continuously monitors the call stack and various tasks queues moving callbacks from these queues to callstack when the call stack is empty.
+
+Macrotask Queue:
+Contains tasks like setTimeout, setInterval, I/O operations.
+Processed one task at a time per event loop iteration.
+After a macrotask completes, the event loop checks the microtask queue before proceeding to the next macrotask.
+
+Microtask Queue:
+Contains tasks with higher priority mainly Promise callbacks (.then(), .catch(), .finally()) and queueMicrotask()
+Processed entirely after the current script or macrotask finishes and before the next macrotask is picked up.
+All microtasks in the queue are executed in a single go before the event loop moves on.
+
+
+
+Q.10 How does JavaScript memory management work? Explain garbage collection briefly.
+sol: JavaScript's memory management is largely automatic, handled by the Javascirpt engine's garbage collector.
+the engine allocates memory when variables , functions and objects are created and then automatically reclaims that memory when it's no longer needed.
+
+
+
+
+
+
+
+
